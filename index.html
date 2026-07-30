@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="ckb" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>قورئانی پیرۆز | Quran App</title>
+    <!-- Google Fonts for Arabic & Kurdish Font -->
+    <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Noto+Naskh+Arabic:wght@400;600;700&display=swap" rel="stylesheet">
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        :root {
+            --primary-color: #0f5132;
+            --accent-color: #d4af37;
+            --bg-color: #f8f9fa;
+            --card-bg: #ffffff;
+            --text-color: #212529;
+            --shadow: 0 10px 30px rgba(0,0,0,0.08);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Noto Naskh Arabic', 'Amiri', serif;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+        }
+
+        /* Header Styling */
+        header {
+            background: linear-gradient(135deg, #09301d, #0f5132);
+            color: white;
+            text-align: center;
+            padding: 2.5rem 1rem;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+            position: relative;
+        }
+
+        header h1 {
+            font-size: 2.5rem;
+            color: var(--accent-color);
+            margin-bottom: 0.5rem;
+            font-family: 'Amiri', serif;
+        }
+
+        header p {
+            font-size: 1.1rem;
+            opacity: 0.9;
+        }
+
+        /* Main Container */
+        .container {
+            max-width: 1200px;
+            margin: 2rem auto;
+            padding: 0 1rem;
+            flex: 1;
+        }
+
+        /* Controls Section (Select Boxes & Search) */
+        .controls {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+            background: var(--card-bg);
+            padding: 1.5rem;
+            border-radius: 15px;
+            box-shadow: var(--shadow);
+            margin-bottom: 2rem;
+            border-top: 4px solid var(--accent-color);
+        }
+
+        .control-group {
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+        }
+
+        .control-group label {
+            font-weight: 600;
+            color: var(--primary-color);
+        }
+
+        select, input {
+            padding: 0.8rem;
+            border: 1px solid #e0e0e0;
+            border-radius: 8px;
+            font-size: 1rem;
+            outline: none;
+            transition: all 0.3s ease;
+            background-color: #fff;
+        }
+
+        select:focus, input:focus {
+            border-color: var(--primary-color);
+            box-shadow: 0 0 0 3px rgba(15, 81, 50, 0.2);
+        }
+
+        /* Player Section */
+        .player-card {
+            background: var(--card-bg);
+            padding: 1.5rem;
+            border-radius: 15px;
+            box-shadow: var(--shadow);
+            text-align: center;
+            margin-bottom: 2rem;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .player-info h3 {
+            color: var(--primary-color);
+            font-size: 1.4rem;
+        }
+
+        audio {
+            width: 100%;
+            max-width: 600px;
+            height: 45px;
+            border-radius: 30px;
+        }
+
+        /* Quran Text Section */
+        .quran-display {
+            background: var(--card-bg);
+            padding: 2.5rem 1.5rem;
+            border-radius: 15px;
+            box-shadow: var(--shadow);
+            min-height: 300px;
+            line-height: 2.5;
+            text-align: justify;
+            font-size: 1.4rem;
+            font-family: 'Amiri', serif;
+        }
+
+        .bismillah {
+            text-align: center;
+            font-size: 2rem;
+            color: var(--primary-color);
+            margin-bottom: 2rem;
+            font-weight: bold;
+        }
+
+        .ayah {
+            display: inline;
+            transition: color 0.3s ease;
+        }
+
+        .ayah-number {
+            color: var(--accent-color);
+            font-size: 1.1rem;
+            margin: 0 5px;
+            font-weight: bold;
+        }
+
+        /* Footer */
+        footer {
+            background: #09301d;
+            color: white;
+            text-align: center;
+            padding: 1.5rem;
+            margin-top: auto;
+        }
+
+        /* Loading Spinner */
+        .loader {
+            border: 4px solid #f3f3f3;
+            border-top: 4px solid var(--accent-color);
+            border-radius: 50%;
+            width: 40px;
+            height: 40px;
+            animation: spin 1s linear infinite;
+            margin: 2rem auto;
+            display: none;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1><i class="fa-solid font-awesome"></i> قورئانی پیرۆز</h1>
+        <p>دەنگ و دەقی سەرجەم سوڕەتەکان بە دەنگی قورئانخوێنە ناودارەکان</p>
+    </header>
+
+    <div class="container">
+        <!-- Controls: Select Reciter & Surah -->
+        <div class="controls">
+            <div class="control-group">
+                <label for="reciterSelect"><i class="fa-solid fa-microphone"></i> هەڵبژاردنی قورئانخوێن:</label>
+                <select id="reciterSelect">
+                    <!-- JS Popup Options -->
+                </select>
+            </div>
+
+            <div class="control-group">
+                <label for="surahSelect"><i class="fa-solid fa-book-quran"></i> هەڵبژاردنی سوڕەت:</label>
+                <select id="surahSelect">
+                    <!-- JS Popup Options -->
+                </select>
+            </div>
+        </div>
+
+        <!-- Audio Player -->
+        <div class="player-card">
+            <div class="player-info">
+                <h3 id="playingTitle">دەنگەکە ئامادەیە بۆ لێدان</h3>
+            </div>
+            <audio id="audioPlayer" controls>
+                وەگەڕخستنی دەنگ پشتگیری نەکراوە لە وێبگەڕەکەت.
+            </audio>
+        </div>
+
+        <!-- Loader -->
+        <div class="loader" id="loader"></div>
+
+        <!-- Text Display -->
+        <div class="quran-display" id="quranDisplay">
+            <div class="bismillah">بِسْمِ ٱللَّهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ</div>
+            <p id="surahText" style="text-align: center; color: #777;">تکایە سوڕەتێک هەڵبژێرە بۆ خوێندنەوە...</p>
+        </div>
+    </div>
+
+    <footer>
+        <p>دروستکراوە بە خۆشەویستییەوە بۆ خزمەتی قورئانی پیرۆز</p>
+    </footer>
+
+    <script>
+        const surahSelect = document.getElementById('surahSelect');
+        const reciterSelect = document.getElementById('reciterSelect');
+        const audioPlayer = document.getElementById('audioPlayer');
+        const playingTitle = document.getElementById('playingTitle');
+        const surahText = document.getElementById('surahText');
+        const loader = document.getElementById('loader');
+
+        // Fetch List of Reciters (Every famous reciter)
+        async function fetchReciters() {
+            try {
+                const res = await fetch('https://mp3quran.net/api/v3/reciters?language=ar');
+                const data = await res.json();
+                
+                reciterSelect.innerHTML = '';
+                data.reciters.forEach(reciter => {
+                    // Check if reciter has High Quality server audio
+                    if (reciter.moshaf && reciter.moshaf.length > 0) {
+                        const option = document.createElement('option');
+                        option.value = JSON.stringify({
+                            server: reciter.moshaf[0].server,
+                            surahList: reciter.moshaf[0].surah_list.split(',')
+                        });
+                        option.textContent = reciter.name;
+                        reciterSelect.appendChild(option);
+                    }
+                });
+
+                // Fetch Surahs after loading reciters
+                fetchSurahs();
+            } catch (error) {
+                console.error('کێشەیەک ڕوویدا لە هێنانی دەنگی مامۆستایان:', error);
+            }
+        }
+
+        // Fetch All 114 Surahs
+        async function fetchSurahs() {
+            try {
+                const res = await fetch('https://api.alquran.cloud/v1/surah');
+                const data = await res.json();
+                
+                surahSelect.innerHTML = '';
+                data.data.forEach(surah => {
+                    const option = document.createElement('option');
+                    option.value = surah.number;
+                    option.textContent = `${surah.number}. ${surah.name} (${surah.englishName})`;
+                    surahSelect.appendChild(option);
+                });
+
+                // Load initial Surah (Al-Fatiha)
+                loadSurahData();
+            } catch (error) {
+                console.error('کێشەیەک ڕوویدا لە هێنانی سوڕەتەکان:', error);
+            }
+        }
+
+        // Load Audio and Text for Selected Surah & Reciter
+        async function loadSurahData() {
+            const surahNumber = surahSelect.value;
+            const reciterData = JSON.parse(reciterSelect.value);
+            const reciterName = reciterSelect.options[reciterSelect.selectedIndex].text;
+            const surahName = surahSelect.options[surahSelect.selectedIndex].text;
+
+            // Update Audio Source
+            // Formats Surah number to 3 digits (e.g. 1 -> 001)
+            const formattedSurah = String(surahNumber).padStart(3, '0');
+            const audioUrl = `${reciterData.server}${formattedSurah}.mp3`;
+            
+            audioPlayer.src = audioUrl;
+            playingTitle.textContent = `${surahName} - بەدەنگی: ${reciterName}`;
+
+            // Fetch Surah Text
+            showLoader(true);
+            try {
+                const res = await fetch(`https://api.alquran.cloud/v1/surah/${surahNumber}`);
+                const data = await res.json();
+                
+                let textHTML = '';
+                data.data.ayahs.forEach(ayah => {
+                    // Remove Bismillah from first verse if it's not Al-Fatiha
+                    let ayahText = ayah.text;
+                    if (surahNumber != 1 && ayah.numberInSurah === 1 && ayahText.includes("بِسْمِ ٱللَّهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ")) {
+                        ayahText = ayahText.replace("بِسْمِ ٱللَّهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ", "");
+                    }
+                    
+                    textHTML += `<span class="ayah">${ayahText}</span> <span class="ayah-number">﴿${ayah.numberInSurah}﴾</span> `;
+                });
+                
+                surahText.innerHTML = textHTML;
+            } catch (error) {
+                surahText.textContent = 'کێشەیەک ڕوویدا لە بارکردنی دەقی سوڕەتەکە.';
+            } finally {
+                showLoader(false);
+            }
+        }
+
+        function showLoader(show) {
+            if (show) {
+                loader.style.display = 'block';
+                surahText.style.opacity = '0.3';
+            } else {
+                loader.style.display = 'none';
+                surahText.style.opacity = '1';
+            }
+        }
+
+        // Event Listeners
+        surahSelect.addEventListener('change', loadSurahData);
+        reciterSelect.addEventListener('change', loadSurahData);
+
+        // Initial Call
+        fetchReciters();
+    </script>
+</body>
+</html>
+Android Studio
