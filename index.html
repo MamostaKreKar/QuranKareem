@@ -60,8 +60,17 @@
         }
 
         .next-prayer {
-            font-size: 1.2rem;
+            font-size: 1.1rem;
             font-weight: 700;
+        }
+
+        .prayer-countdown {
+            font-size: 0.9rem;
+            background: rgba(255, 255, 255, 0.2);
+            padding: 4px 12px;
+            border-radius: 12px;
+            display: inline-block;
+            margin-top: 6px;
         }
 
         /* Views management */
@@ -122,7 +131,7 @@
             color: var(--text-color);
         }
 
-        /* Content Pages Styling (Zikr Items) */
+        /* Content Pages Styling */
         .content-header {
             display: flex;
             align-items: center;
@@ -169,6 +178,16 @@
             line-height: 1.7;
         }
 
+        .tafseer-text {
+            font-size: 0.9rem;
+            color: #2d6a4f;
+            background: #f0fdf4;
+            padding: 8px 12px;
+            border-radius: 8px;
+            margin-top: 8px;
+            line-height: 1.6;
+        }
+
         .blessing-footer {
             text-align: center;
             padding: 1.5rem 1rem;
@@ -177,6 +196,47 @@
             background: rgba(45, 106, 79, 0.1);
             border-radius: 15px;
             margin-top: 1.5rem;
+        }
+
+        /* FAQ Accordion Styling */
+        .faq-item {
+            background: var(--card-bg);
+            border-radius: 15px;
+            margin-bottom: 0.8rem;
+            box-shadow: var(--shadow);
+            overflow: hidden;
+            border: 1px solid #d8f3dc;
+        }
+
+        .faq-question {
+            padding: 1.1rem;
+            font-weight: 700;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            cursor: pointer;
+            color: var(--text-color);
+        }
+
+        .faq-answer {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s ease, padding 0.3s ease;
+            background-color: #fcfdfc;
+            color: #495057;
+            font-size: 0.95rem;
+            line-height: 1.8;
+            padding: 0 1.1rem;
+        }
+
+        .faq-item.active .faq-answer {
+            max-height: 300px;
+            padding: 0.5rem 1.1rem 1.1rem 1.1rem;
+            border-top: 1px solid #f0f0f0;
+        }
+
+        .faq-item.active .faq-question i {
+            transform: rotate(180deg);
         }
 
         /* Quran Section Styling */
@@ -218,9 +278,6 @@
             background: #fdfdfd;
             padding: 1rem;
             border-radius: 12px;
-            line-height: 2.3;
-            font-size: 1.2rem;
-            font-family: 'Amiri', serif;
             max-height: 400px;
             overflow-y: auto;
             border: 1px solid #eee;
@@ -273,8 +330,9 @@
         
         <!-- Top Info Bar -->
         <div class="prayer-header">
-            <div class="hijri-date">١٦ (صَفَر) / ١٤٤٨ ی کۆچی</div>
-            <div class="next-prayer">نوێژی دواتر: بەیانی <span>03:42 AM</span></div>
+            <div class="hijri-date">١٧ (صَفَر) / ١٤٤٨ ی کۆچی</div>
+            <div class="next-prayer">نوێژی دواتر: نیوەڕۆ <span id="prayerTime">12:15 PM</span></div>
+            <div class="prayer-countdown" id="countdown">کاتی ماوە: ٣ کاتژمێر و ١٥ خولەک</div>
         </div>
 
         <!-- 1. MAIN GRID MENU -->
@@ -300,9 +358,9 @@
                     <div class="card-title">پێش خەوتن</div>
                 </div>
 
-                <div class="card" onclick="alert('بەم زووانە...')">
-                    <div class="card-icon" style="color: #e63946;"><i class="fa-solid fa-heart"></i></div>
-                    <div class="card-title">زیکری جۆراوجۆر</div>
+                <div class="card" onclick="openPage('hadisPage')">
+                    <div class="card-icon" style="color: #e63946;"><i class="fa-solid fa-book"></i></div>
+                    <div class="card-title">حەدیسەکان</div>
                 </div>
 
                 <div class="card" onclick="openPage('nzakanPage')">
@@ -325,7 +383,7 @@
                     <div class="card-title">دەستنیشانکراوەکان</div>
                 </div>
 
-                <div class="card" onclick="alert('بەم زووانە...')">
+                <div class="card" onclick="openPage('faqPage')">
                     <div class="card-icon" style="color: #48cae4;"><i class="fa-solid fa-circle-question"></i></div>
                     <div class="card-title">پرسیارە باوەکان</div>
                 </div>
@@ -341,32 +399,15 @@
             
             <div class="zikr-card">
                 <div class="arabic-text">أَصْبَحْنَا وَأَصْبَحَ الْمُلْكُ لِلَّهِ...</div>
-                <div class="kurdish-text"><b>واتا:</b> ئێمە بەیانی کرد و هەموو پاشایەتی بۆ خوایە. ئەی خوا، داوات لێ دەکەم چاکی ئەم ڕۆژە و چاکی ئەوەی تێیدایە پێم ببەخشیت، و پەنا دەبەم بۆ تۆ لە خراپی ئەم ڕۆژە و خراپی ئەوەی تێیدایە.</div>
+                <div class="kurdish-text"><b>واتا:</b> ئێمە بەیانی کرد و هەموو پاشایەتی بۆ خوایە. ئەی خوا، داوات لێ دەکەم چاکی ئەم ڕۆژە پێم ببەخشیت.</div>
             </div>
 
             <div class="zikr-card">
                 <div class="arabic-text">اللَّهُمَّ بِكَ أَصْبَحْنَا، وَبِكَ أَمْسَيْنَا...</div>
-                <div class="kurdish-text"><b>واتا:</b> ئەی خوا، بە یارمەتی تۆ بەیانی دەکەین، بە یارمەتی تۆ ئێوارە دەکەین، بە تۆ دەژین، بە تۆ دەمرین، و گەڕانەوەش بۆ لای تۆیە.</div>
+                <div class="kurdish-text"><b>واتا:</b> ئەی خوا، بە یارمەتی تۆ بەیانی دەکەین، بە یارمەتی تۆ ئێوارە دەکەین.</div>
             </div>
 
-            <div class="zikr-card">
-                <div class="arabic-text">سُبْحَانَ اللَّهِ وَبِحَمْدِهِ <span style="color:var(--accent-green)">(100 جار)</span></div>
-                <div class="kurdish-text"><b>واتا:</b> خوا پاک و بێ کەموکوڕییە، و ستایش هەمووی بۆ ئەوە.</div>
-            </div>
-
-            <div class="zikr-card">
-                <div class="arabic-text">لَا إِلَهَ إِلَّا اللَّهُ وَحْدَهُ لَا شَرِيكَ لَهُ، لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ، وَهُوَ عَلَى كُلِّ شَيْءٍ قَدِيرٌ <span style="color:var(--accent-green)">(100 جار)</span></div>
-                <div class="kurdish-text"><b>واتا:</b> هیچ پەرستراوێکی بەحق نییە جگە لە خوا، تاک و بێ هاوبەشە. پاشایەتی و ستایش هەمووی بۆ ئەوە، و ئەو لەسەر هەموو شتێک توانا دارە.</div>
-            </div>
-
-            <div class="zikr-card">
-                <div class="arabic-text">أَسْتَغْفِرُ اللَّهَ وَأَتُوبُ إِلَيْهِ</div>
-                <div class="kurdish-text"><b>واتا:</b> داوای لێخۆشبوون لە خوا دەکەم و تەوبە بۆ لای ئەو دەکەم.</div>
-            </div>
-
-            <div class="blessing-footer">
-                خوا لە زیکرکەرانی هەمیشەیی دابنێت. 🤲
-            </div>
+            <div class="blessing-footer">خوا لە زیکرکەرانی هەمیشەیی دابنێت. 🤲</div>
         </div>
 
         <!-- PAGE: EWARAN -->
@@ -378,36 +419,32 @@
 
             <div class="zikr-card">
                 <div class="arabic-text">أَمْسَيْنَا وَأَمْسَى الْمُلْكُ لِلَّهِ...</div>
-                <div class="kurdish-text"><b>واتا:</b> ئێوارەمان کرد و هەموو پاشایەتی بۆ خوایە. ئەی خوا، داوات لێ دەکەم چاکی ئەم شەوە و چاکی ئەوەی تێیدایە پێم ببەخشیت، و پەنا دەبەم بۆ تۆ لە خراپی ئەم شەوە و خراپی ئەوەی تێیدایە.</div>
+                <div class="kurdish-text"><b>واتا:</b> ئێوارەمان کرد و هەموو پاشایەتی بۆ خوایە.</div>
+            </div>
+
+            <div class="blessing-footer">خوا زیکرەکانت لێ وەرگرێت. 🤲</div>
+        </div>
+
+        <!-- PAGE: HADIS -->
+        <div id="hadisPage" class="view-section">
+            <div class="content-header">
+                <button class="back-btn" onclick="openPage('mainGrid')"><i class="fa-solid fa-arrow-right"></i></button>
+                <h2>حەدیسە هەڵبژێردراوەکان</h2>
             </div>
 
             <div class="zikr-card">
-                <div class="arabic-text">اللَّهُمَّ بِكَ أَمْسَيْنَا، وَبِكَ أَصْبَحْنَا، وَبِكَ نَحْيَا، وَبِكَ نَمُوتُ، وَإِلَيْكَ الْمَصِيرُ</div>
-                <div class="kurdish-text"><b>واتا:</b> ئەی خوا، بە یارمەتی تۆ ئێوارە دەکەین، بە یارمەتی تۆ بەیانی دەکەین، بە تۆ دەژین، بە تۆ دەمرین، و گەڕانەوەمان بۆ لای تۆیە.</div>
+                <div class="arabic-text">«إِنَّمَا الأَعْمَالُ بِالنِّيَّاتِ»</div>
+                <div class="kurdish-text"><b>واتا:</b> بەڕاستی کردەوەکان بەپێی نەتەکانن. (صحيح البخاري)</div>
             </div>
 
             <div class="zikr-card">
-                <div class="arabic-text">آيَةُ الْكُرْسِيِّ <span style="color:var(--accent-green)">(جارێک)</span></div>
-                <div class="kurdish-text"><b>واتا:</b> خوێندنەوەی ئایەتی کورسی لە ئێوارەدا بە فەرموودەدا هۆکاری پاراستنی خوا دەبێت تا بەیانی.</div>
+                <div class="arabic-text">«الْمُسْلِمُ مَنْ سَلِمَ الْمُسْلِمُونَ مِنْ لِسَانِهِ وَيَدِهِ»</div>
+                <div class="kurdish-text"><b>واتا:</b> موسڵمانی ڕاستەقینە ئەوەیە کە موسڵمانان لە دەست و زمانی پارێزراو بن. (صحيح مسلم)</div>
             </div>
 
             <div class="zikr-card">
-                <div class="arabic-text">قُلْ هُوَ اللَّهُ أَحَدٌ، قُلْ أَعُوذُ بِرَبِّ الْفَلَقِ، قُلْ أَعُوذُ بِرَبِّ النَّاسِ <span style="color:var(--accent-green)">(هەر یەکە ٣ جار)</span></div>
-                <div class="kurdish-text"><b>واتا:</b> سورەکانی ئیخلاص، فەلەق و ناس بۆ پاراستن و پەنا بردن بۆ خوای گەورە.</div>
-            </div>
-
-            <div class="zikr-card">
-                <div class="arabic-text">سُبْحَانَ اللَّهِ وَبِحَمْدِهِ <span style="color:var(--accent-green)">(100 جار)</span></div>
-                <div class="kurdish-text"><b>واتا:</b> خوا پاک و بێ کەموکوڕییە، و هەموو ستایش بۆ ئەوە.</div>
-            </div>
-
-            <div class="zikr-card">
-                <div class="arabic-text">لَا إِلَهَ إِلَّا اللَّهُ وَحْدَهُ لَا شَرِيكَ لَهُ، لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ، وَهُوَ عَلَى كُلِّ شَيْءٍ قَدِيرٌ <span style="color:var(--accent-green)">(100 جار)</span></div>
-                <div class="kurdish-text"><b>واتا:</b> هیچ پەرستراوێکی بەحق نییە جگە لە خوا، تاک و بێ هاوبەشە. پاشایەتی و ستایش هەمووی بۆ ئەوە، و ئەو لەسەر هەموو شتێک توانا دارە.</div>
-            </div>
-
-            <div class="blessing-footer">
-                خوا زیکرەکانت لێ وەرگرێت و دڵت بە ئارامی و ڕەحمەتی خۆی پڕ بکات. 🤲
+                <div class="arabic-text">«لا يُؤْمِنُ أَحَدُكُمْ حَتَّى يُحِبَّ لأَخِيهِ مَا يُحِبُّ لِنَفْسِهِ»</div>
+                <div class="kurdish-text"><b>واتا:</b> هیچ یەکێک لە ئێوە ئیمانی تەواو ناوێت تا ئەوەی بۆ خۆی حەز دەکات بۆ برەکەشی حەز بکات.</div>
             </div>
         </div>
 
@@ -423,53 +460,131 @@
                 <div class="arabic-text">اللَّهُمَّ اغْفِرْ لِي وَارْحَمْنِي وَاهْدِنِي وَعَافِنِي وَارْزُقْنِي</div>
                 <div class="kurdish-text"><b>واتا:</b> ئەی خوا، لێم خۆش بە، بەزەییم پێدا بهێنە، ڕێنمونیم بکە، تەندروستیم پێ ببەخشە و ڕزقم پێ بدە.</div>
             </div>
+        </div>
 
-            <div class="zikr-card">
-                <h4 style="color:var(--accent-green); margin-bottom: 0.3rem;">٢. نزای سەییدی ئیستیغفار</h4>
-                <div class="arabic-text">اللَّهُمَّ أَنْتَ رَبِّي لَا إِلَهَ إِلَّا أَنْتَ، خَلَقْتَنِي وَأَنَا عَبْدُكَ...</div>
-                <div class="kurdish-text"><b>واتا:</b> ئەی خوا، تۆ پەروەردگاری منیت، هیچ پەرستراوێکی بەحق نییە جگە لە تۆ. تۆ منت دروست کردووە و من بەندەی تۆم... (بەناوبانگترین نزای داوای لێخۆشبوونە.)</div>
+        <!-- PAGE: FAQ (پرسارە باوەکان) -->
+        <div id="faqPage" class="view-section">
+            <div class="content-header">
+                <button class="back-btn" onclick="openPage('mainGrid')"><i class="fa-solid fa-arrow-right"></i></button>
+                <h2>پرسیارە باوەکان دەربارەی زیکرەکان</h2>
             </div>
 
-            <div class="zikr-card">
-                <h4 style="color:var(--accent-green); margin-bottom: 0.3rem;">٣. نزای دڵئارامی</h4>
-                <div class="arabic-text">حَسْبِيَ اللَّهُ لَا إِلَهَ إِلَّا هُوَ، عَلَيْهِ تَوَكَّلْتُ، وَهُوَ رَبُّ الْعَرْشِ الْعَظِيمِ <span style="color:var(--accent-green)">(٧ جار)</span></div>
-                <div class="kurdish-text"><b>واتا:</b> خوا بۆ من بەسە، هیچ پەرستراوێکی بەحق نییە جگە لە ئەو، پشتی پێ دەبەستم، و ئەو پەروەردگاری عەرشی گەورەیە.</div>
+            <div class="faq-item">
+                <div class="faq-question" onclick="toggleFaq(this)">
+                    <span>سوودی خوێندنەوەی زیکرەکان چییە؟</span>
+                    <i class="fa-solid fa-chevron-down"></i>
+                </div>
+                <div class="faq-answer">
+                    خوێندنەوەی زیکرەکان هۆکاری ئارامی دڵ، پاراستنی مرۆڤ لە شەیتان و بەڵاکان، و زیادبوونی ڕزق و بەرەکەتە لە ژیاندا.
+                </div>
             </div>
 
-            <div class="zikr-card">
-                <h4 style="color:var(--accent-green); margin-bottom: 0.3rem;">٤. نزای پاراستن</h4>
-                <div class="arabic-text">بِسْمِ اللَّهِ الَّذِي لَا يَضُرُّ مَعَ اسْمِهِ شَيْءٌ فِي الْأَرْضِ وَلَا فِي السَّمَاءِ، وَهُوَ السَّمِيعُ الْعَلِيمُ <span style="color:var(--accent-green)">(٣ جار)</span></div>
-                <div class="kurdish-text"><b>واتا:</b> بە ناوی ئەو خوایەی کە لەگەڵ ناوی ئەودا هیچ شتێک لە زەوی و ئاسمان ناتوانێت زیان بگەیەنێت، و ئەو بیسەر و زانایە.</div>
+            <div class="faq-item">
+                <div class="faq-question" onclick="toggleFaq(this)">
+                    <span>ئایا خوێندنەوەی زیکرەکان واجبه؟</span>
+                    <i class="fa-solid fa-chevron-down"></i>
+                </div>
+                <div class="faq-answer">
+                    نەخێر، خوێندنەوەی زیکرەکان سوونەتێکی زۆر بەهێزە (سنة مؤكدة) و پاداشتێکی زۆری هەیە، بەڵام لەسەر کەسەکە واجب نییە.
+                </div>
             </div>
 
-            <div class="zikr-card">
-                <h4 style="color:var(--accent-green); margin-bottom: 0.3rem;">٥. نزای زیادبوونی زانست</h4>
-                <div class="arabic-text">رَبِّ زِدْنِي عِلْمًا</div>
-                <div class="kurdish-text"><b>واتا:</b> پەروەردگارم، زانستم زیاد بکە.</div>
+            <div class="faq-item">
+                <div class="faq-question" onclick="toggleFaq(this)">
+                    <span>ئەگەر لەکاتی زیکردا هەستنەکەم دڵم پەیوەسته چی بپکەم؟</span>
+                    <i class="fa-solid fa-chevron-down"></i>
+                </div>
+                <div class="faq-answer">
+                    بەردەوام بە لەسەر زیکرکردن، چونکە زیکری زمان هەنگاوی یەکەمە و بە هێواشی کار لەسەر ئارامی و ئامادەیی دڵ دەکات.
+                </div>
             </div>
 
-            <div class="zikr-card">
-                <h4 style="color:var(--accent-green); margin-bottom: 0.3rem;">٦. نزای چاکی دونیا و قیامەت</h4>
-                <div class="arabic-text">رَبَّنَا آتِنَا فِي الدُّنْيَا حَسَنَةً وَفِي الْآخِرَةِ حَسَنَةً وَقِنَا عَذَابَ النَّارِ</div>
-                <div class="kurdish-text"><b>واتا:</b> پەروەردگارمان، لە دونیادا چاکەمان پێ ببەخشە، لە قیامەتیش چاکەمان پێ ببەخشە، و لە سزای ئاگر بمانپارێزە.</div>
+            <div class="faq-item">
+                <div class="faq-question" onclick="toggleFaq(this)">
+                    <span>ئایا دەستنوێژ پێویسته بۆ خوێندنی زیکرەکان؟</span>
+                    <i class="fa-solid fa-chevron-down"></i>
+                </div>
+                <div class="faq-answer">
+                    نەخێر، دەستنوێژ مەرج نییە بۆ خوێندنەوەی زیکر و دەتوانیت لە هەموو بارۆدۆخێکدا زیکری خوا بکەیت.
+                </div>
             </div>
 
-            <div class="zikr-card">
-                <h4 style="color:var(--accent-green); margin-bottom: 0.3rem;">٧. نزای هەموو کات</h4>
-                <div class="arabic-text">اللَّهُمَّ إِنِّي أَسْأَلُكَ الْجَنَّةَ وَأَعُوذُ بِكَ مِنَ النَّارِ</div>
-                <div class="kurdish-text"><b>واتا:</b> ئەی خوا، بەهەشتم لێ دەوێت، و پەنا بۆ تۆ دەبەم لە ئاگری دۆزەخ.</div>
+            <div class="faq-item">
+                <div class="faq-question" onclick="toggleFaq(this)">
+                    <span>ئایا پێویسته زیکرەکان بە عەرەبی بخوێنم؟</span>
+                    <i class="fa-solid fa-chevron-down"></i>
+                </div>
+                <div class="faq-answer">
+                    باشتر و چاکتر وایە بە دەقی عەرەبیەکەی بخوێندرێتەوە تاوەکو شێوازی سوننەتەکە بپارێزرێت، بەڵام تێگەیشتن لە واتا کوردیەکەی زۆر گرنگە.
+                </div>
             </div>
 
-            <div class="blessing-footer">
-                خوا هەموو نزاکانت لێ وەربگرێت، گوناهەکانت ببەخشێت و دڵت بە ئیمان و ئارامی پڕ بکات. آمین. 🤲
+            <div class="faq-item">
+                <div class="faq-question" onclick="toggleFaq(this)">
+                    <span>کەی کاتی گونجاوه بۆ خوێندنی زیکرەکانی بەیانیان و ئێواران؟</span>
+                    <i class="fa-solid fa-chevron-down"></i>
+                </div>
+                <div class="faq-answer">
+                    زیکری بەیانیان لە دوای نوێژی بەیانی تاوەکو خور هەڵهاتنە. زیکری ئێوارانیش لە دوای نوێژی عەسر تاوەکو ئاوابوونی خۆرە.
+                </div>
+            </div>
+
+            <div class="faq-item">
+                <div class="faq-question" onclick="toggleFaq(this)">
+                    <span>ئایا دەتوانم زیکرەکان بخوێنم لەکاتی سەرقاڵبوون بە کارێکی تر؟</span>
+                    <i class="fa-solid fa-chevron-down"></i>
+                </div>
+                <div class="faq-answer">
+                    بەڵێ، دەتوانیت لە کاتی ڕۆیشتن، کارکردن یان شۆفێریدا زیکری خوا بڵێیت و پاداشتی تەواوت بۆ دەنوسرێت.
+                </div>
+            </div>
+
+            <div class="faq-item">
+                <div class="faq-question" onclick="toggleFaq(this)">
+                    <span>چی بکەم ئەگەر کاتی زیکرەکانم لەدەستدا؟</span>
+                    <i class="fa-solid fa-chevron-down"></i>
+                </div>
+                <div class="faq-answer">
+                    دەتوانیت هەرکاتێک بیرت کەوتەوە قەرەبووی بکەیتەوە و بییانخوێنیتەوە.
+                </div>
+            </div>
+
+            <div class="faq-item">
+                <div class="faq-question" onclick="toggleFaq(this)">
+                    <span>زیکرەکان بە دەنگی بەرز بخوێنم یان بە دەنگی نزم؟</span>
+                    <i class="fa-solid fa-chevron-down"></i>
+                </div>
+                <div class="faq-answer">
+                    باشتر وایە بە دەنگێکی ئارام و نزم بێت کە تەنها خۆت گوێت لێی بێت بۆ ئەوەی ڕیا لەپێناو خەڵک دروست نەبێت.
+                </div>
+            </div>
+
+            <div class="faq-item">
+                <div class="faq-question" onclick="toggleFaq(this)">
+                    <span>ئەگەر کاتم کە‌م بوو چی و چی بخوێنم؟</span>
+                    <i class="fa-solid fa-chevron-down"></i>
+                </div>
+                <div class="faq-answer">
+                    دەتوانیت کورتترین زیکرەکان وەک (ئایەتی کورسی، ئیخلاص، فەلەق، ناس و سُبْحَانَ اللَّهِ وَبِحَمْدِهِ) بخوێنیت.
+                </div>
+            </div>
+
+            <div class="faq-item">
+                <div class="faq-question" onclick="toggleFaq(this)">
+                    <span>ئایا خوێندنی زیکرەکان لەکاتی سووری مانگانەدا ڕێگەپێدراوە؟</span>
+                    <i class="fa-solid fa-chevron-down"></i>
+                </div>
+                <div class="faq-answer">
+                    بەڵێ، ئافرەتان لە کاتی سووڕی مانگانەدا دەتوانن هەموو زیکر و نزاکان بڵێنەوە بە بێ هیچ کێشەیەک.
+                </div>
             </div>
         </div>
 
-        <!-- 2. SECTION: QURAN APP -->
+        <!-- 2. SECTION: QURAN APP WITH TAFSEER -->
         <div id="quranView" class="view-section">
             <div class="quran-box">
                 <div class="control-group">
-                    <label><i class="fa-solid fa-microphone"></i> هەڵبژاردنی قورئانخوێن:</label>
+                    <label><i class="fa-solid fa-microphone"></i> هەڵبژاردنی قورئانخوێن (دەنگ):</label>
                     <select id="reciterSelect"></select>
                 </div>
                 <div class="control-group">
@@ -488,7 +603,7 @@
         <div id="settingsView" class="view-section">
             <div class="quran-box" style="text-align: center;">
                 <h3>ڕێکخستنەکان</h3>
-                <p style="margin-top: 1rem; color: #666;">بەم زووانە ڕێکخستنی زیاتر بۆ ئەپەکە ڕەوانە دەکرێت.</p>
+                <p style="margin-top: 1rem; color: #666;">زیادکردنی ئاگادارکردنەوەی نوێژەکان بەم زووانە...</p>
             </div>
         </div>
 
@@ -511,6 +626,12 @@
     </div>
 
     <script>
+        // FAQ Accordion Logic
+        function toggleFaq(element) {
+            const item = element.parentElement;
+            item.classList.toggle('active');
+        }
+
         // Internal Navigation Logic
         function openPage(pageId) {
             document.querySelectorAll('.view-section').forEach(el => el.classList.remove('active'));
@@ -528,7 +649,7 @@
             window.scrollTo(0, 0);
         }
 
-        // Quran API Integration
+        // Quran API Integration with Kurdish Tafseer
         const surahSelect = document.getElementById('surahSelect');
         const reciterSelect = document.getElementById('reciterSelect');
         const audioPlayer = document.getElementById('audioPlayer');
@@ -578,22 +699,37 @@
             audioPlayer.src = `${reciterData.server}${formattedSurah}.mp3`;
 
             try {
-                const res = await fetch(`https://api.alquran.cloud/v1/surah/${surahNumber}`);
-                const data = await res.json();
+                quranText.innerHTML = "دابەزاندنی دەق و تەفسیری کوردی...";
+                
+                // Fetch Arabic Text and Kurdish Translation concurrently
+                const [arabicRes, kurdishRes] = await Promise.all([
+                    fetch(`https://api.alquran.cloud/v1/surah/${surahNumber}`),
+                    fetch(`https://api.alquran.cloud/v1/surah/${surahNumber}/ku.asan`)
+                ]);
+
+                const arabicData = await arabicRes.json();
+                const kurdishData = await kurdishRes.json();
+
                 let textHTML = '';
-                data.data.ayahs.forEach(ayah => {
-                    textHTML += `<span>${ayah.text}</span> <b style="color:var(--accent-green)">﴿${ayah.numberInSurah}﴾</b> `;
+                arabicData.data.ayahs.forEach((ayah, index) => {
+                    const kurdishAyah = kurdishData.data.ayahs[index] ? kurdishData.data.ayahs[index].text : '';
+                    textHTML += `
+                        <div style="margin-bottom: 1.2rem; border-bottom: 1px dashed #e0e0e0; padding-bottom: 0.8rem;">
+                            <div class="arabic-text">${ayah.text} <b style="color:var(--accent-green)">﴿${ayah.numberInSurah}﴾</b></div>
+                            <div class="tafseer-text"><b>تەفسیر (کوردی):</b> ${kurdishAyah}</div>
+                        </div>
+                    `;
                 });
                 quranText.innerHTML = textHTML;
             } catch (e) {
-                quranText.textContent = 'کێشەیەک لە بارکردندا هەیە.';
+                quranText.textContent = 'کێشەیەک لە بارکردنی تەفسیردا هەیە.';
             }
         }
 
         surahSelect.addEventListener('change', loadSurahData);
         reciterSelect.addEventListener('change', loadSurahData);
 
-        // Fetch Quran Data
+        // Fetch Initial Data
         fetchReciters();
     </script>
 </body>
