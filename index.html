@@ -3,8 +3,8 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>قورئانی پیرۆز</title>
-    <!-- Tailwind CSS بۆ دیزاینی خێرا و مۆدێرن -->
+    <title>قورئانی پیرۆز و زیکڕەکان</title>
+    <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
     <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
     <style>
@@ -30,8 +30,11 @@
 <body class="max-w-md mx-auto min-h-screen flex flex-col justify-between shadow-2xl relative">
 
     <!-- سەرپەڕە / Header -->
-    <header class="p-4 text-center border-b border-emerald-200 bg-[#e8f7ec]">
-        <h1 id="page-title" class="text-xl font-bold text-emerald-900">قورئانی پیرۆز</h1>
+    <header class="p-4 text-center border-b border-emerald-200 bg-[#e8f7ec] sticky top-0 z-10 flex items-center justify-between">
+        <button id="back-btn" onclick="showMainAzkar()" class="hidden text-emerald-800 p-1">
+            <i class="fas fa-arrow-right text-lg"></i>
+        </button>
+        <h1 id="page-title" class="text-xl font-bold text-emerald-900 mx-auto">قورئانی پیرۆز</h1>
     </header>
 
     <!-- ناوەرۆکی سەرەکی / Main Content -->
@@ -39,67 +42,65 @@
 
         <!-- 1. بەشی قورئان (Surah List & Search) -->
         <section id="quran-section" class="space-y-3">
-            <!-- سەرناوی قورئانی پیرۆز -->
             <div class="rounded-xl overflow-hidden border border-emerald-300 shadow-sm mb-3">
                 <div class="bg-gradient-to-r from-emerald-600 to-teal-700 text-white p-3 text-center font-bold">
                     فُورئَانِی بپِرۆز
                 </div>
             </div>
 
-            <!-- گەڕان -->
             <div class="relative mb-4">
                 <input type="text" id="surah-search" placeholder="گەڕان..." 
                     class="w-full p-3 pr-10 rounded-2xl border border-emerald-300 focus:outline-none focus:ring-2 focus:ring-emerald-500 bg-white/70">
                 <i class="fas fa-search absolute left-4 top-4 text-emerald-600"></i>
             </div>
 
-            <!-- لیستی سوڕەتەکان -->
-            <div id="surah-container" class="space-y-2">
-                <!-- سوڕەتەکان لێرە بە Dynamic دروست دەبن -->
-            </div>
+            <div id="surah-container" class="space-y-2"></div>
         </section>
 
         <!-- 2. بەشی زیکڕەکان و کاتەکانی بانگ (Azkar & Prayer Times) -->
         <section id="azkar-section" class="hidden space-y-4">
-            <!-- کاتەکانی بانگ Banner -->
-            <div class="card-bg p-4 rounded-2xl text-center shadow-sm">
-                <h3 id="prayer-city" class="font-bold text-emerald-800">کاتەکانی بانگ بەپێی شارەکەت</h3>
-                <p id="next-prayer" class="text-sm font-semibold text-emerald-600 mt-1">لە بارکردندایە...</p>
+            
+            <!-- لیستە سەرەکیەکەی زیکڕەکان -->
+            <div id="azkar-categories" class="space-y-4">
+                <div class="card-bg p-4 rounded-2xl text-center shadow-sm">
+                    <h3 id="prayer-city" class="font-bold text-emerald-800">کاتەکانی بانگ بەپێی شارەکەت</h3>
+                    <p id="next-prayer" class="text-sm font-semibold text-emerald-600 mt-1">لە بارکردندایە...</p>
+                </div>
+
+                <div class="grid grid-cols-2 gap-3">
+                    <div onclick="openAzkarDetails('bayani')" class="card-bg p-4 rounded-2xl text-center shadow-sm cursor-pointer hover:bg-emerald-100 transition">
+                        <div class="text-3xl mb-2">🌅</div>
+                        <div class="font-bold text-sm">بەیانیان</div>
+                    </div>
+                    <div onclick="openAzkarDetails('ewaran')" class="card-bg p-4 rounded-2xl text-center shadow-sm cursor-pointer hover:bg-emerald-100 transition">
+                        <div class="text-3xl mb-2">🌆</div>
+                        <div class="font-bold text-sm">ئێواران</div>
+                    </div>
+                    <div onclick="openAzkarDetails('pesh_xew')" class="card-bg p-4 rounded-2xl text-center shadow-sm cursor-pointer hover:bg-emerald-100 transition">
+                        <div class="text-3xl mb-2">🌙</div>
+                        <div class="font-bold text-sm">پێش خەوتن</div>
+                    </div>
+                    <div onclick="openAzkarDetails('dway_nwej')" class="card-bg p-4 rounded-2xl text-center shadow-sm cursor-pointer hover:bg-emerald-100 transition">
+                        <div class="text-3xl mb-2">🕌</div>
+                        <div class="font-bold text-sm">دوای نوێژەکان</div>
+                    </div>
+                    <div onclick="openAzkarDetails('nzakan')" class="card-bg p-4 rounded-2xl text-center shadow-sm cursor-pointer hover:bg-emerald-100 transition">
+                        <div class="text-3xl mb-2">🤲</div>
+                        <div class="font-bold text-sm">نزای جۆراوجۆر</div>
+                    </div>
+                    <div onclick="openAzkarDetails('jorajor')" class="card-bg p-4 rounded-2xl text-center shadow-sm cursor-pointer hover:bg-emerald-100 transition">
+                        <div class="text-3xl mb-2">❤️</div>
+                        <div class="font-bold text-sm">زیکری جۆراوجۆر</div>
+                    </div>
+                </div>
             </div>
 
-            <!-- دەستەی زیکڕەکان Grid -->
-            <div class="grid grid-cols-2 gap-3">
-                <div class="card-bg p-4 rounded-2xl text-center shadow-sm cursor-pointer hover:bg-emerald-100 transition">
-                    <div class="text-3xl mb-2">🌅</div>
-                    <div class="font-bold text-sm">بەپانیان</div>
-                </div>
-                <div class="card-bg p-4 rounded-2xl text-center shadow-sm cursor-pointer hover:bg-emerald-100 transition">
-                    <div class="text-3xl mb-2">🌅</div>
-                    <div class="font-bold text-sm">ئێواران</div>
-                </div>
-                <div class="card-bg p-4 rounded-2xl text-center shadow-sm cursor-pointer hover:bg-emerald-100 transition">
-                    <div class="text-3xl mb-2">🕌</div>
-                    <div class="font-bold text-sm">دوای نوێژەکان</div>
-                </div>
-                <div class="card-bg p-4 rounded-2xl text-center shadow-sm cursor-pointer hover:bg-emerald-100 transition">
-                    <div class="text-3xl mb-2">🌙</div>
-                    <div class="font-bold text-sm">پێش خەوتن</div>
-                </div>
-                <div class="card-bg p-4 rounded-2xl text-center shadow-sm cursor-pointer hover:bg-emerald-100 transition">
-                    <div class="text-3xl mb-2">❤️</div>
-                    <div class="font-bold text-sm">زیکری جۆراوجۆر</div>
-                </div>
-                <div class="card-bg p-4 rounded-2xl text-center shadow-sm cursor-pointer hover:bg-emerald-100 transition">
-                    <div class="text-3xl mb-2">🤲</div>
-                    <div class="font-bold text-sm">نزای جۆراوجۆر</div>
-                </div>
-            </div>
+            <!-- لاپەڕەی پیشاندانی ناواخنی زیکڕەکان -->
+            <div id="azkar-detail-list" class="hidden space-y-3"></div>
         </section>
 
         <!-- 3. بەشی ڕێکخستنەکان (Settings) -->
         <section id="settings-section" class="hidden space-y-4">
-            
-            <!-- زمان -->
             <div class="card-bg p-4 rounded-2xl">
                 <label class="block font-bold mb-2 flex items-center justify-between">
                     <span><i class="fas fa-language ml-2"></i> زمان</span>
@@ -111,7 +112,6 @@
                 </select>
             </div>
 
-            <!-- ڕووکار -->
             <div class="card-bg p-4 rounded-2xl">
                 <label class="block font-bold mb-2 flex items-center justify-between">
                     <span><i class="fas fa-adjust ml-2"></i> ڕووکار</span>
@@ -122,7 +122,6 @@
                 </select>
             </div>
 
-            <!-- هەڵبژاردنی شار بۆ کاتەکانی بانگ -->
             <div class="card-bg p-4 rounded-2xl">
                 <label class="block font-bold mb-2 flex items-center justify-between">
                     <span><i class="fas fa-city ml-2"></i> شاری خۆت دیاری بکە</span>
@@ -137,7 +136,6 @@
                 </select>
             </div>
 
-            <!-- دەنگە داگیراوەکان -->
             <div class="card-bg p-4 rounded-2xl space-y-2">
                 <h4 class="font-bold border-b border-emerald-200 pb-2"><i class="fas fa-database ml-2"></i> دەنگە داگیراوەکان</h4>
                 <div class="flex justify-between text-sm py-1">
@@ -147,7 +145,6 @@
                 <button class="w-full p-2 bg-red-100 text-red-700 rounded-xl text-sm font-semibold hover:bg-red-200">سڕینەوەی هەموو دەنگەکان</button>
             </div>
 
-            <!-- لەباره‌وە -->
             <div class="card-bg p-4 rounded-2xl space-y-2 text-center">
                 <h4 class="font-bold text-right"><i class="fas fa-mobile-alt ml-2"></i> لەبارەی ئه‌پ</h4>
                 <div class="text-2xl font-bold text-indigo-900 tracking-wider">KodKite</div>
@@ -158,8 +155,8 @@
 
     </main>
 
-    <!-- ناوچەی لاپەڕەی خوارەوە / Navigation Bar -->
-    <nav class="fixed bottom-0 left-0 right-0 max-w-md mx-auto bg-[#e8f7ec] border-t border-emerald-300 p-2 grid grid-cols-3 gap-2">
+    <!-- Navigation Bar -->
+    <nav class="fixed bottom-0 left-0 right-0 max-w-md mx-auto bg-[#e8f7ec] border-t border-emerald-300 p-2 grid grid-cols-3 gap-2 z-10">
         <button onclick="switchTab('settings')" id="tab-settings" class="p-2 rounded-xl flex flex-col items-center text-xs font-semibold text-emerald-800">
             <i class="fas fa-sliders-h text-base mb-1"></i>
             ڕێکخستنەکان
@@ -176,7 +173,6 @@
 
     <!-- JavaScript Logic -->
     <script>
-        // لیستی سوڕەتەکانی قورئان
         const surahs = [
             { id: 1, name: "الْفَاتِحَةِ", ayahs: 7 },
             { id: 2, name: "الْبَقَرَةِ", ayahs: 286 },
@@ -190,7 +186,69 @@
             { id: 10, name: "يُونُسَ", ayahs: 109 }
         ];
 
-        // ڕێكخستنی سوڕەتەکان لە لاپەڕەکەدا
+        const allAzkarData = {
+            bayani: [
+                { ar: "اللَّهُ لَا إِلَٰهَ إِلَّا هُوَ الْحَيُّ الْقَيُّومُ...", ku: "تەنها خوا پەرستراوە، زیندووی هەمیشەیی و بەڕێوەبەری هەموو شتەکانە...", repeat: "١ جار" },
+                { ar: "سورەتی ئیخلاص، فەلەق، ناس", ku: "ئیخلاص: یەکتایی و بێهاوتایی خوا. فەلەق: پاڕانەوە بۆ پاراستن لە هەموو خراپەکان. ناس: پاڕانەوە بۆ پاراستن لە شەیتان.", repeat: "٣ جار" },
+                { ar: "أَصْبَحْنَا وَأَصْبَحَ الْمُلْكُ لِلَّهِ...", ku: "ئێمە بەیانی کرد و هەموو پاشایەتی بۆ خوایە...", repeat: "١ جار" },
+                { ar: "اللَّهُمَّ بِكَ أَصْبَحْنَا، وَبِكَ أَمْسَيْنَا، وَبِكَ نَحْيَا، وَبِكَ نَمُوتُ، وَإِلَيْكَ النُّشُورُ", ku: "ئەی خوا، بە یارمەتی تۆ بەیانی کردووین، بە یارمەتی تۆ ئێوارە دەکەین...", repeat: "١ جار" },
+                { ar: "سُبْحَانَ اللَّهِ وَبِحَمْدِهِ", ku: "خوا پاک و بێگەردە لە هەموو کەموکوڕییەک، و هەموو ستایش بۆ ئەوە.", repeat: "١٠٠ جار" },
+                { ar: "لَا إِلَٰهَ إِلَّا اللَّهُ وَحْدَهُ لَا شَرِيكَ لَهُ، لَهُ الْمُلْكُ، وَلَهُ الْحَمْدُ، وَهُوَ عَلَىٰ كُلِّ شَيْءٍ قَدِيرٌ", ku: "هیچ پەرستراوێکی بەحق نییە جگە لە خوای تاک و بێهاوبەش...", repeat: "١٠٠ جار" },
+                { ar: "اللَّهُمَّ أَنْتَ رَبِّي، لَا إِلَٰهَ إِلَّا أَنْتَ، خَلَقْتَنِي وَأَنَا عَبْدُكَ...", ku: "سەییدولئیستیغفار: ئەی خوا، تۆ پەروەردگاری منیت، هیچ پەرستراوێکی بەحق نییە جگە لە تۆ...", repeat: "٣ جار" },
+                { ar: "حَسْبِيَ اللَّهُ لَا إِلَٰهَ إِلَّا هُوَ، عَلَيْهِ تَوَكَّلْتُ، وَهُوَ رَبُّ الْعَرْشِ الْعَظِيمِ", ku: "خوا بۆ من بەسە. هیچ پەرستراوێکی بەحق نییە جگە لە ئەو...", repeat: "٧ جار" }
+            ],
+            ewaran: [
+                { ar: "اللَّهُ لَا إِلَٰهَ إِلَّا هُوَ الْحَيُّ الْقَيُّومُ...", ku: "تەنها خوا پەرستراوی بەحقە. ئەو زیندووی هەمیشەیی و بەڕێوەبەری هەموو بوونەوەرەکانە...", repeat: "١ جار" },
+                { ar: "سورەتی ئیخلاص، فەلەق و ناس", ku: "قُلْ هُوَ اللَّهُ أَحَدٌ / قُلْ أَعُوذُ بِرَبِّ الْفَلَقِ / قُلْ أَعُوذُ بِرَبِّ النَّاسِ", repeat: "٣ جار" },
+                { ar: "أَمْسَيْنَا وَأَمْسَى الْمُلْكُ لِلَّهِ، وَالْحَمْدُ لِلَّهِ...", ku: "ئێوارەمان کرد و هەموو پاشایەتی بۆ خوایە. ستایش بۆ خوایە...", repeat: "١ جار" },
+                { ar: "اللَّهُمَّ بِكَ أَمْسَيْنَا، وَبِكَ أَصْبَحْنَا، وَبِكَ نَحْيَا، وَبِكَ نَمُوتُ، وَإِلَيْكَ الْمَصِيرُ", ku: "ئەی خوا، بە یارمەتی تۆ ئێوارەمان کرد، بە تۆ بەیانی دەکەین...", repeat: "١ جار" },
+                { ar: "اللَّهُمَّ أَنْتَ رَبِّي، لَا إِلَهَ إِلَّا أَنْتَ، عَلَيْكَ تَوَكَّلْتُ...", ku: "ئەی خوا، تۆ پەروەردگاری منیت، پشت و پەنای خۆم بە تۆ بەستوە.", repeat: "٣ جار" },
+                { ar: "سەییدولئیستیغفار: اللَّهُمَّ أَنْتَ رَبِّي لَا إِلَهَ إِلَّا أَنْتَ...", ku: "ئەی خوا، تۆ پەروەردگاری منیت، تۆ منت دروست کردووە...", repeat: "١ جار" },
+                { ar: "حَسْبِيَ اللَّهُ لَا إِلَهَ إِلَّا هُوَ...", ku: "خوا بۆ من بەسە. هیچ پەرستراوێکی بەحق نییە جگە لە ئەو...", repeat: "٧ جار" },
+                { ar: "سُبْحَانَ اللَّهِ وَبِحَمْدِهِ", ku: "خوا پاک و بێگەردە لە هەموو کەموکوڕییەک، و هەموو ستایش بۆ ئەو.", repeat: "١٠٠ جار" },
+                { ar: "لَا إِلَهَ إِلَّا اللَّهُ وَحْدَهُ لَا شَرِيكَ لَهُ...", ku: "هیچ پەرستراوێکی بەحق نییە جگە لە خوای تاک و بێهاوبەش...", repeat: "١٠٠ جار" }
+            ],
+            pesh_xew: [
+                { ar: "ئایەتی کورسی (البقرة: 255)", ku: "پێغەمبەر ﷺ فەرمووی: هەر کەس پێش خەوتن ئایەتی کورسی بخوێنێت، خوا پارێزەری بۆ دادەنێت و شەیتان تا بەیانی لێی نزیک نابێتەوە.", repeat: "١ جار" },
+                { ar: "سورەتی ئیخلاص، فەلەق و ناس", ku: "پاشان دەستەکانت کۆبکەوە، فووی تێبکە، ئەم سێ سورەتە بخوێنە و بە دەستەکانت لە سەر جەستەت بمسە.", repeat: "٣ جار" },
+                { ar: "سُبْحَانَ اللَّهِ", ku: "خوا پاک و بێگەردە لە هەموو کەموکوڕییەک.", repeat: "٣٣ جار" },
+                { ar: "الْحَمْدُ لِلَّهِ", ku: "هەموو ستایش و سوپاس بۆ خوایە.", repeat: "٣٣ جار" },
+                { ar: "اللَّهُ أَكْبَرُ", ku: "خوا لە هەموو شتێک گەورەترە.", repeat: "٣٤ جار" },
+                { ar: "بِاسْمِكَ اللَّهُمَّ أَمُوتُ وَأَحْيَا", ku: "ئەی خوا، بە ناوی تۆ دەخەوم و بە ناوی تۆ زیندوو دەبمەوە.", repeat: "١ جار" },
+                { ar: "اللَّهُمَّ قِنِي عَذَابَكَ يَوْمَ تَبْعَثُ عِبَادَكَ", ku: "ئەی خوا، لە ڕۆژی هەستاندنەوەی بەندەکانت، لە سزاکەت بپارێزم.", repeat: "١ جار" },
+                { ar: "اللَّهُمَّ بِاسْمِكَ وَضَعْتُ جَنْبِي...", ku: "ئەی خوا، بە ناوی تۆ لای خۆم دادەنێم بۆ خەوتن، و بە ناوی تۆ هەڵدەستم...", repeat: "١ جار" },
+                { ar: "اللَّهُمَّ أَسْلَمْتُ نَفْسِي إِلَيْكَ...", ku: "ئەی خوا، خۆم تەسلیمی تۆ کرد، کارەکانم سپارد بە تۆ...", repeat: "١ جار" }
+            ],
+            dway_nwej: [
+                { ar: "أَسْتَغْفِرُ اللَّهَ", ku: "داوای لێخۆشبوون لە خوا دەکەم.", repeat: "٣ جار" },
+                { ar: "اللَّهُمَّ أَنْتَ السَّلَامُ، وَمِنْكَ السَّلَامُ...", ku: "ئەی خوا، تۆ خاوەنی ئاشتی و سەلامەتیت، و هەموو ئاشتییەک لە تۆوەیە...", repeat: "١ جار" },
+                { ar: "ئایەتی کورسی", ku: "هەر کەس دوای هەر نوێژی فەرز ئایەتی کورسی بخوێنێت، هیچ شتێک ڕێگری لە چوونە بەهەشت ناکات، جگە لە مردن.", repeat: "١ جار" },
+                { ar: "سورەتی ئیخلاص، فەلەق و ناس", ku: "دوای هەر نوێژێکی فەرز ١ جار، دوای فەجر و مەغریب ٣ جار.", repeat: "تەواو" },
+                { ar: "تەسبیحاتی دوای نوێژ", ku: "سُبْحَانَ اللَّهِ (٣٣) ، الْحَمْدُ لِلَّهِ (٣٣) ، اللَّهُ أَكْبَرُ (٣٣) + تەواوکاری ١٠٠ بە تەهلیل.", repeat: "١٠٠ جار" },
+                { ar: "لَا إِلَٰهَ إِلَّا اللَّهُ وَحْدَهُ لَا شَرِيكَ لَهُ... يُحْيِي وَيُمِيتُ...", ku: "دوای نوێژی فەجر و مەغریب.", repeat: "١٠ جار" },
+                { ar: "اللَّهُمَّ أَعِنِّي عَلَى ذِكْرِكَ، وَشُكْرِكَ، وَحُسْنِ عِبَادَتِكَ", ku: "ئەی خوا، یارمەتیم بدە لە یادی تۆ، سوپاسگوزاریت، و باش ئەنجامدانی عیبادەتت.", repeat: "١ جار" }
+            ],
+            nzakan: [
+                { ar: "اللَّهُمَّ اهْدِنِي فِيمَنْ هَدَيْتَ...", ku: "دوعای داوای هیدایەت", repeat: "نزا" },
+                { ar: "رَبِّ اغْفِرْ لِي وَتُبْ عَلَيَّ...", ku: "دوعای داوای لێخۆشبوون", repeat: "نزا" },
+                { ar: "رَبِّ زِدْنِي عِلْمًا", ku: "دوعای زیادبوونی زانست", repeat: "نزا" },
+                { ar: "حَسْبُنَا اللَّهُ وَنِعْمَ الْوَكِيلُ", ku: "دوعای دڵنیایی", repeat: "نزا" },
+                { ar: "اللَّهُمَّ إِنِّي أَعُوذُ بِكَ مِنَ الْهَمِّ وَالْحَزَنِ...", ku: "دوعای چارەسەری خەم و نیگەرانی", repeat: "نزا" },
+                { ar: "بِسْمِ اللَّهِ الَّذِي لَا يَضُرُّ مَعَ اسْمِهِ شَيْءٌ...", ku: "دوعای پاراستن", repeat: "٣ جار" },
+                { ar: "رَبَّنَا آتِنَا فِي الدُّنْيَا حَسَنَةً...", ku: "دوعای داوای چاکی", repeat: "نزا" },
+                { ar: "اللَّهُمَّ صَلِّ عَلَى مُحَمَّدٍ وَعَلَى آلِ مُحَمَّدٍ...", ku: "دروود لەسەر پێغەمبەر ﷺ", repeat: "نزا" }
+            ],
+            jorajor: [
+                { ar: "سُبْحَانَ اللَّهِ", ku: "خوا پاک و بێگەردە لە هەموو کەموکوڕییەک.", repeat: "تەسبیح" },
+                { ar: "الْحَمْدُ لِلَّهِ", ku: "هەموو ستایش و سوپاس بۆ خوای گەورەیە.", repeat: "تەحمید" },
+                { ar: "اللَّهُ أَكْبَرُ", ku: "خوا لە هەموو شتێک گەورەترە.", repeat: "تەکبیر" },
+                { ar: "لَا إِلَٰهَ إِلَّا اللَّهُ", ku: "هیچ پەرستراوێکی بەحق نییە جگە لە خوای گەورە.", repeat: "تەهلیل" },
+                { ar: "لَا حَوْلَ وَلَا قُوَّةَ إِلَّا بِاللَّهِ", ku: "هیچ گۆڕانکاری و هیچ هێز و توانایەک نییە، مەگەر بە یارمەتی خوا.", repeat: "حەوقەلە" },
+                { ar: "سُبْحَانَ اللَّهِ وَبِحَمْدِهِ", ku: "خوا پاک و بێگەردە، و هەموو ستایش بۆ ئەوە. (فەزڵ: ئەگەر ١٠٠ جار بگوترێت، گوناهەکان دەبەخشرێن)", repeat: "١٠٠ جار" },
+                { ar: "أَسْتَغْفِرُ اللَّهَ وَأَتُوبُ إِلَيْهِ", ku: "لە خوا داوای لێخۆشبوون دەکەم و تەوبە بۆ لای ئەو دەهێنم.", repeat: "ئیستیغفار" }
+            ]
+        };
+
         function renderSurahs(list) {
             const container = document.getElementById('surah-container');
             container.innerHTML = '';
@@ -207,14 +265,40 @@
             });
         }
 
-        // سیستم گەڕان
         document.getElementById('surah-search').addEventListener('input', (e) => {
             const val = e.target.value.toLowerCase();
             const filtered = surahs.filter(s => s.name.includes(val) || s.id.toString() === val);
             renderSurahs(filtered);
         });
 
-        // گۆڕینی بەشەکان (Tabs)
+        function openAzkarDetails(type) {
+            document.getElementById('azkar-categories').classList.add('hidden');
+            const listContainer = document.getElementById('azkar-detail-list');
+            listContainer.classList.remove('hidden');
+            document.getElementById('back-btn').classList.remove('hidden');
+
+            const items = allAzkarData[type] || [];
+            listContainer.innerHTML = '';
+
+            items.forEach(item => {
+                listContainer.innerHTML += `
+                    <div class="card-bg p-4 rounded-2xl shadow-sm space-y-2">
+                        <div class="flex justify-between items-start border-b border-emerald-200 pb-2">
+                            <span class="text-xs bg-emerald-200 text-emerald-800 font-bold px-2.5 py-1 rounded-full">${item.repeat}</span>
+                        </div>
+                        <p class="text-lg font-bold text-emerald-950 text-right leading-loose">${item.ar}</p>
+                        <p class="text-sm text-emerald-800 text-right border-t border-emerald-100 pt-2">${item.ku}</p>
+                    </div>
+                `;
+            });
+        }
+
+        function showMainAzkar() {
+            document.getElementById('azkar-categories').classList.remove('hidden');
+            document.getElementById('azkar-detail-list').classList.add('hidden');
+            document.getElementById('back-btn').classList.add('hidden');
+        }
+
         function switchTab(tab) {
             document.getElementById('quran-section').classList.add('hidden');
             document.getElementById('azkar-section').classList.add('hidden');
@@ -223,6 +307,8 @@
             document.getElementById('tab-quran').classList.remove('tab-active');
             document.getElementById('tab-azkar').classList.remove('tab-active');
             document.getElementById('tab-settings').classList.remove('tab-active');
+
+            showMainAzkar();
 
             if (tab === 'quran') {
                 document.getElementById('quran-section').classList.remove('hidden');
@@ -239,7 +325,6 @@
             }
         }
 
-        // وەرگرتنی کاتەکانی بانگ لە ڕێگەی AlAdhan API
         async function updatePrayerTimes() {
             const city = document.getElementById('city-select').value;
             const prayerElement = document.getElementById('next-prayer');
@@ -256,7 +341,6 @@
             }
         }
 
-        // دەستپێکردنی بەرنامەکە
         renderSurahs(surahs);
         updatePrayerTimes();
     </script>
